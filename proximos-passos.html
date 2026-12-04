@@ -1,1 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Próximos passos do Café com Coragem | Coragem Lab</title>
+<meta name="description" content="Sessões individuais, Ciclo Estratégico e ebooks: escolha o próximo passo do seu Plano de voo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#3D0C1E; --dourado:#B8935A; --creme:#F5EFE6; --papel:#FFFFFF;
+  --marrom:#6E5130; --linha:#D9C8AA;
+  --display:'Cormorant Garamond',Georgia,serif; --corpo:'EB Garamond',Georgia,serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--creme);color:var(--vinho);font-family:var(--corpo);font-size:19px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{background:var(--creme);color:var(--vinho);padding:44px 0 36px;border-bottom:3px solid var(--dourado)}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.18em;font-size:15px;color:var(--marrom);text-transform:uppercase;margin:0 0 14px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,8vw,58px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
+header p{margin:0;max-width:56ch;color:var(--vinho)}
+main{padding:28px 0 56px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--papel);border:1px solid var(--linha);border-top:6px solid var(--dourado);border-radius:14px;padding:24px 22px}
+.quando{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--marrom);margin:0 0 6px}
+h2{font-family:var(--display);font-weight:600;font-size:32px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.card p{margin:0 0 12px}
+.preco{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 16px}
+.item{border:1px solid var(--linha);border-radius:10px;padding:10px 14px;background:var(--creme)}
+.item b{font-family:var(--display);font-size:30px;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.item span{font-size:16px;color:var(--marrom)}
+.destaque{background:var(--vinho);color:var(--creme);border-color:var(--vinho);border-top-color:var(--dourado)}
+.destaque .quando{color:#E3C99B}
+.destaque .item{background:#4F1A2E;border-color:#6B2B42}
+.destaque .item span{color:#E3C99B}
+.selo{display:inline-block;font-family:var(--display);font-weight:600;font-size:16px;background:var(--dourado);color:var(--vinho);border-radius:999px;padding:4px 12px;margin:0 8px 8px 0}
+.btn{display:inline-block;background:var(--vinho);color:var(--creme);text-decoration:none;font-weight:500;padding:14px 24px;border-radius:2px}
+.btn:hover{background:#6B1F2A}
+.destaque .btn{background:var(--dourado);color:var(--vinho)}
+.destaque .btn:hover{background:#cfa96c}
+.sozinha{margin-top:10px;padding-top:26px;border-top:1px solid var(--linha)}
+.sozinha h2{font-size:28px}
+.sozinha p{margin:0 0 12px}
+:focus-visible{outline:3px solid var(--dourado);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Café com Coragem<br>Planejamento 2027</p>
+    <h1>Seu plano de voo está pronto. Escolha o próximo passo.</h1>
+    <p>Cada uma está num momento. Veja qual dos caminhos combina com o seu e fique à vontade para só seguir com o plano que escreveu hoje.</p>
+  </div>
+</header>
 
+<main class="wrap">
+  <section class="card destaque" aria-labelledby="c1">
+    <p class="quando">Para quem quer companhia</p>
+    <h2 id="c1">Sessões individuais</h2>
+    <span class="selo">Só 4 vagas</span><span class="selo">Preço do Café até 15/12</span>
+    <p>4 sessões, semanais ou quinzenais, por videochamada, para transformar o primeiro passo do seu plano de voo em rotina. Quem atende começou do zero em quatro países diferentes.</p>
+    <div class="preco">
+      <div class="item"><b>€180</b><span>4 sessões, em até 2x</span></div>
+    </div>
+    <a class="btn" href="https://wa.me/34687480445?text=Oi%2C%20Andrea!%20Estive%20no%20Caf%C3%A9%20com%20Coragem%20e%20quero%20uma%20das%204%20vagas%20do%20pacote%20de%20sess%C3%B5es.">Quero uma das 4 vagas</a>
+  </section>
+
+  <section class="card" aria-labelledby="c2">
+    <p class="quando">Para quem já sabe para onde vai</p>
+    <h2 id="c2">Ciclo Estratégico</h2>
+    <p>Planejamento em grupo, com 12 encontros ao vivo ao longo de 4 meses. A aplicação está aberta: se participou do Café com Coragem, conte no formulário.</p>
+    <a class="btn" href="https://coragemlab.github.io/Coragem-Lab/ciclo-estrategico/">Conhecer o Ciclo e aplicar</a>
+  </section>
+
+  <section class="sozinha" aria-labelledby="c3">
+    <h2 id="c3">Se prefere seguir sozinha</h2>
+    <p>Os Cadernos da Coragem acompanham o seu plano no seu ritmo.</p>
+    <div class="preco">
+      <div class="item"><b>€9,90</b><span>cada ebook</span></div>
+      <div class="item"><b>€24,90</b><span>a trilogia completa</span></div>
+    </div>
+    <a class="btn" href="https://wa.me/34687480445?text=Oi%2C%20Andrea!%20Estive%20no%20Caf%C3%A9%20com%20Coragem%20e%20quero%20os%20Cadernos%20da%20Coragem.">Quero os Cadernos</a>
+  </section>
+</main>
+</body>
+</html>
