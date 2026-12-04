@@ -3,284 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciclo Estratégico | Coragem Lab</title>
-<meta name="description" content="12 encontros ao vivo, em grupo, para transformar a direção que você já escolheu em plano de ação, com passos e prazos.">
+<title>Café com Coragem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --vinho: #3D0C1E;
-    --vinho-claro: #6B1F2A;
-    --dourado: #B8935A;
-    --creme: #F5EFE6;
-    --creme-escuro: #EADFCF;
-    --texto: #2B1A1F;
+/* Layout: coluna única de leitura em celular, blocos separados por filetes finos, botão dourado no topo e repetido no fim. */
+:root {
+  --bg: #F3F5F2;
+  --ink: #11302F;
+  --muted: #4C6463;
+  --card: #FFFFFF;
+  --line: #D5DDD9;
+  --brand: #0F4C4A;
+  --on-brand: #FFFFFF;
+  --amber: #D9822B;
+  --gold: #C9A455;
+  --gold-ink: #2B2314;
+  --beige: #EADFC8;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1B1A;
+    --ink: #E8F0EE;
+    --muted: #9DB5B2;
+    --card: #152625;
+    --line: #26403E;
+    --brand: #6FD1C6;
+    --on-brand: #06201E;
+    --amber: #E8A24F;
+    --gold: #D8B46B;
+    --gold-ink: #231C0E;
+    --beige: #2A2519;
+    color-scheme: dark;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 1.15rem;
-    line-height: 1.65;
-    color: var(--texto);
-    background: var(--creme);
-  }
-  h1, h2, h3 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 600;
-    line-height: 1.15;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 64px 0; }
-
-  /* Abertura */
-  .hero {
-    background: var(--vinho);
-    color: var(--creme);
-    text-align: center;
-    padding: 88px 0 80px;
-  }
-  .hero .selo {
-    font-size: 0.85rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--dourado);
-    margin-bottom: 20px;
-  }
-  .hero h1 { font-size: clamp(2.6rem, 8vw, 4rem); margin-bottom: 12px; }
-  .hero .promessa {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: clamp(1.4rem, 4.5vw, 1.9rem);
-    color: var(--dourado);
-    margin-bottom: 24px;
-  }
-  .hero p.sub { max-width: 560px; margin: 0 auto 36px; opacity: 0.95; }
-
-  .btn {
-    display: inline-block;
-    background: var(--dourado);
-    color: var(--vinho);
-    text-decoration: none;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    padding: 16px 36px;
-    border-radius: 2px;
-    transition: background 0.2s;
-  }
-  .btn:hover { background: #cfa96c; }
-  .micro { font-size: 0.95rem; margin-top: 14px; opacity: 0.85; }
-
-  /* Títulos de seção */
-  h2 { font-size: clamp(1.9rem, 5.5vw, 2.5rem); color: var(--vinho); margin-bottom: 20px; }
-  .filete { width: 48px; height: 2px; background: var(--dourado); margin-bottom: 28px; }
-  .destaque {
-    font-size: 1.3rem;
-    font-style: italic;
-    color: var(--vinho-claro);
-    margin-bottom: 28px;
-  }
-
-  /* Duas entradas */
-  .portas { display: grid; gap: 20px; }
-  @media (min-width: 640px) { .portas { grid-template-columns: 1fr 1fr; } }
-  .porta {
-    background: #fff9f1;
-    border: 1px solid var(--creme-escuro);
-    border-top: 3px solid var(--dourado);
-    padding: 26px 24px;
-  }
-  .porta h3 { font-size: 1.5rem; color: var(--vinho); margin-bottom: 10px; }
-
-  /* Bloco Método Integrativo */
-  .metodo { background: var(--creme-escuro); }
-  .metodo a { color: var(--vinho-claro); font-weight: 500; }
-
-  /* Pilares */
-  .pilares { list-style: none; margin: 8px 0 8px; }
-  .pilares li {
-    display: grid;
-    grid-template-columns: 44px 1fr;
-    gap: 12px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--creme-escuro);
-  }
-  .pilares .n {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.9rem;
-    color: var(--dourado);
-    line-height: 1;
-  }
-  .pilares strong { color: var(--vinho); font-weight: 500; font-size: 1.2rem; }
-  .bloco-leva p { margin-bottom: 20px; }
-  .bloco-leva em { color: var(--vinho); font-style: normal; font-weight: 500; }
-
-  /* Entrada */
-  .entrada { background: var(--vinho); color: var(--creme); }
-  .entrada h2 { color: var(--creme); }
-  .passos { list-style: none; counter-reset: passo; margin-bottom: 28px; }
-  .passos li {
-    counter-increment: passo;
-    position: relative;
-    padding: 0 0 22px 56px;
-  }
-  .passos li::before {
-    content: counter(passo);
-    position: absolute;
-    left: 0; top: -2px;
-    width: 38px; height: 38px;
-    border: 1px solid var(--dourado);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.3rem;
-    color: var(--dourado);
-  }
-  .passos strong { color: var(--dourado); font-weight: 500; }
-  .nota { font-style: italic; opacity: 0.92; }
-
-  /* Quem conduz */
-  .conduz-grid { display: grid; gap: 28px; align-items: center; }
-  @media (min-width: 640px) { .conduz-grid { grid-template-columns: 240px 1fr; gap: 36px; } }
-  .conduz-grid img {
-    width: 100%;
-    max-width: 320px;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center 15%;
-    border-radius: 3px;
-    border: 1px solid var(--creme-escuro);
-    box-shadow: 0 10px 28px rgba(61,12,30,0.18);
-    display: block;
-    margin: 0 auto;
-  }
-  .conduz p { margin-bottom: 18px; }
-  .conduz .nome { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; color: var(--vinho); }
-
-  /* Convite final */
-  .final { background: var(--creme-escuro); text-align: center; }
-  .final p.frase {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(1.6rem, 5vw, 2.1rem);
-    color: var(--vinho);
-    max-width: 560px;
-    margin: 0 auto 32px;
-    line-height: 1.25;
-  }
-  .final .btn { background: var(--vinho); color: var(--creme); }
-  .final .btn:hover { background: var(--vinho-claro); }
-
-  footer { text-align: center; padding: 28px 20px; font-size: 0.9rem; color: var(--vinho-claro); }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1B1A;
+  --ink: #E8F0EE;
+  --muted: #9DB5B2;
+  --card: #152625;
+  --line: #26403E;
+  --brand: #6FD1C6;
+  --on-brand: #06201E;
+  --amber: #E8A24F;
+  --gold: #D8B46B;
+  --gold-ink: #231C0E;
+  --beige: #2A2519;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 640px; margin: 0 auto; padding: 24px 20px 56px; display: flex; flex-direction: column; gap: 36px; }
+.brand { font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; font-size: 15px; color: var(--muted); text-transform: uppercase; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(40px, 11vw, 60px); font-weight: 700; }
+h2 { font-size: 26px; font-weight: 700; }
+p { margin: 0; }
+.hero { display: flex; flex-direction: column; gap: 20px; }
+.cup { width: 96px; height: auto; }
+.lead { font-size: 21px; max-width: 34ch; }
+.intro { max-width: 46ch; color: var(--muted); }
+.facts { display: grid; gap: 0; border-top: 1px solid var(--line); margin: 0; }
+.fact { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fact dt { color: var(--muted); font-size: 15px; text-transform: uppercase; letter-spacing: .04em; padding-top: 3px; }
+.fact dd { margin: 0; font-weight: 600; }
+.fact small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 54px; padding: 12px 22px; border-radius: 12px;
+  font-family: var(--font-body); font-weight: 600; font-size: 18px; text-decoration: none;
+  background: var(--gold); color: var(--gold-ink); border: 2px solid var(--gold);
+}
+.btn.soft { background: var(--beige); color: var(--ink); border-color: var(--gold); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.section { display: flex; flex-direction: column; gap: 16px; }
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+.items li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.items strong { font-weight: 600; }
+.items span { color: var(--muted); font-size: 17px; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: flex; flex-direction: column; gap: 14px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+.steps li::before {
+  content: counter(s); width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gold); color: var(--gold-ink);
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 700;
+}
+.price { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.price .amount { font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1; }
+.price p { color: var(--muted); font-size: 17px; }
+.price p strong { color: var(--ink); }
+.muted { color: var(--muted); font-size: 16px; }
+.number { font-variant-numeric: tabular-nums; }
+footer { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+.hero-main, .hero-side { display: flex; flex-direction: column; gap: 20px; }
+.cols { display: flex; flex-direction: column; gap: 36px; }
+@media (min-width: 900px) {
+  body { font-size: 19px; }
+  .wrap { max-width: 1040px; padding: 56px 48px 72px; gap: 72px; }
+  h1 { font-size: 76px; }
+  .lead { font-size: 26px; max-width: 28ch; }
+  .intro { font-size: 20px; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .hero-side { gap: 18px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .cta-end { align-items: center; }
+  .cta-end .btn { min-width: 420px; }
+}
+@media (prefers-reduced-motion: no-preference) { .btn { transition: transform .15s ease; } .btn:active { transform: scale(.98); } }
 </style>
 </head>
 <body>
+<main class="wrap">
 
-<!-- ABERTURA -->
-<header class="hero">
-  <div class="wrap">
-    <p class="selo">Coragem Lab</p>
-    <h1>Ciclo Estratégico</h1>
-    <p class="promessa">Um plano para o seu próximo ciclo.</p>
-    <p class="sub">12 encontros ao vivo, em grupo, para transformar a direção que você já escolheu em plano de ação, com passos e prazos.</p>
-    <a class="btn" href="https://forms.gle/cqqWPWhtyLNtoucu9">Quero aplicar</a>
-    <p class="micro">Você recebe a resposta em até 48 horas.</p>
-  </div>
-</header>
+  <header class="hero">
+   <div class="hero-main">
+    <div class="brand">Coragem Lab</div>
+    <svg class="cup" viewBox="0 0 96 80" role="img" aria-label="Xícara de café sobre um pires">
+      <path d="M26 6 Q22 14 26 22 M38 2 Q34 12 38 22 M50 6 Q46 14 50 22" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M12 30 H66 V48 Q66 66 39 66 Q12 66 12 48 Z" fill="var(--gold)" fill-opacity=".25" stroke="var(--gold)" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M66 36 H72 Q84 36 84 47 Q84 58 72 58 H65" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 72 H76" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <h1>Café com Coragem</h1>
+    <p class="lead">Uma manhã leve e interativa entre brasileiras, com dinâmicas e um espaço para olhar o próximo passo.</p>
+    <p class="intro">O fim do ano é o momento em que todo mundo começa a planejar o ano seguinte. Neste café você faz isso de um jeito descontraído, em movimento, com dinâmicas em grupo e muita conversa boa.</p>
+   </div>
+   <div class="hero-side">
+    <dl class="facts">
+      <div class="fact"><dt>Quando</dt><dd>Sábado, 5 de dezembro<small class="number">às 10h</small></dd></div>
+      <div class="fact"><dt>Onde</dt><dd>Puerto Marina<small>Endereço exato enviado a quem reservar</small></dd></div>
+      <div class="fact"><dt>Vagas</dt><dd>Grupo de 12 mulheres<small>Já temos 11 confirmadas. Resta 1 vaga e, depois dela, lista de espera.</small></dd></div>
+      <div class="fact"><dt>Valores</dt><dd><span class="number">€10</span> de inscrição<small>Não inclui o consumo no local</small></dd></div>
+    </dl>
+    <a class="btn" id="cta-top" href="https://wa.me/34687480445?text=Oi%2C%20Andrea!%20Quero%20reservar%20minha%20vaga%20no%20Caf%C3%A9%20com%20Coragem%20de%205%20de%20dezembro." rel="noopener">Reservar minha vaga pelo WhatsApp</a>
+    <p class="muted">Se o botão não abrir, escreva para <span class="number">+34 687 480 445</span>.</p>
+   </div>
+  </header>
 
-<!-- PARA QUEM É -->
-<section>
-  <div class="wrap">
-    <h2>O Ciclo é para você se</h2>
-    <div class="filete"></div>
-    <p class="destaque">Você já sabe para onde quer ir e precisa de um plano para chegar lá.</p>
-    <div class="portas">
-      <div class="porta">
-        <h3>Você tem um negócio</h3>
-        <p>Sabe o que quer para ele no próximo ciclo e quer organizar isso junto com a vida que o sustenta. Em quatro meses, você sai com o plano feito e com um grupo de mulheres caminhando junto.</p>
-      </div>
-      <div class="porta">
-        <h3>Você quer organizar a sua vida</h3>
-        <p>Existe uma direção clara e falta transformar o desejo em passos e prazos.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  <div class="cols">
+  <section class="section">
+    <h2>O que acontece no café</h2>
+    <ul class="items">
+      <li><strong>Um encontro leve e descontraído</strong><span>Café, conversa solta e boa companhia, num clima de manhã entre amigas.</span></li>
+      <li><strong>Totalmente interativo</strong><span>Dinâmicas em grupo conduzem a manhã. Você participa, troca e se diverte.</span></li>
+      <li><strong>No meio disso, o seu próximo passo</strong><span>Entre uma dinâmica e outra, um espaço para olhar o que vem a seguir e como dar esse passo.</span></li>
+      <li><strong>Material de apoio</strong><span>Para as suas reflexões depois do encontro.</span></li>
+    </ul>
+  </section>
 
-<!-- AINDA DESCOBRINDO A DIREÇÃO -->
-<section class="metodo">
-  <div class="wrap">
-    <h2>Se você ainda está descobrindo a direção</h2>
-    <div class="filete"></div>
-    <p>O seu ponto de partida é o <a href="https://coragemlab.github.io/Mapa/proximos-passos/">Método Integrativo</a>. Ele ajuda a encontrar o rumo, e o Ciclo chega depois, quando o rumo já tem nome.</p>
-  </div>
-</section>
-
-<!-- O QUE VOCÊ LEVA -->
-<section class="bloco-leva">
-  <div class="wrap">
-    <h2>O que você leva</h2>
-    <div class="filete"></div>
-
-    <p><em>Você começa com o seu ponto de partida.</em> Antes do primeiro encontro, você passa pelo Mapa da Coragem, que mostra onde você está hoje em cada camada da sua vida e em qual delas precisa de mais apoio. O Ciclo reforça essa área durante os quatro meses.</p>
-
-    <p><em>Você trabalha cinco pilares, um de cada vez.</em> Em cada um, você olha onde está, ajusta o que pede ajuste e aprimora o que já funciona. O que fica e o que sai nasce dessa análise.</p>
-
-    <ol class="pilares">
-      <li><span class="n">1</span><span><strong>Sustentação</strong><br>A base que te mantém de pé.</span></li>
-      <li><span class="n">2</span><span><strong>Vínculos</strong><br>As pessoas com quem você caminha.</span></li>
-      <li><span class="n">3</span><span><strong>Clareza</strong><br>Encontrar e nomear a sua própria voz.</span></li>
-      <li><span class="n">4</span><span><strong>Coerência</strong><br>Viver de acordo com a voz que você encontrou, nas escolhas e nas ações de cada dia.</span></li>
-      <li><span class="n">5</span><span><strong>Expansão</strong><br>Levar para o mundo o que você quer criar e fazer isso crescer.</span></li>
+  <section class="section">
+    <h2>Como reservar</h2>
+    <ol class="steps">
+      <li><p>Clique e reserve.</p></li>
+      <li><p>Responda a três perguntas rápidas: nome completo, o que você faz e se autoriza fotos do encontro.</p></li>
+      <li><p>Faça a transferência de €10 com os dados que eu envio. A vaga fica confirmada quando chega o comprovante.</p></li>
+      <li><p>Com a vaga confirmada, você entra no grupo do café, onde chegam o endereço exato e a orientação para se preparar antes do encontro.</p></li>
     </ol>
-
-    <p style="margin-top: 24px;"><em>Você termina com a mudança à vista.</em> No final, você refaz o Mapa e compara com o ponto de partida. O plano de ação sai escrito, com os passos e os prazos do seu próximo ciclo.</p>
-
-    <p><em>O ritmo cabe na vida.</em> São 3 encontros por mês, com uma semana de pausa entre eles, e um grupo de WhatsApp para ter companhia entre um encontro e outro.</p>
+  </section>
   </div>
-</section>
 
-<!-- COMO ENTRAR -->
-<section class="entrada">
-  <div class="wrap">
-    <h2>Como entrar</h2>
-    <div class="filete"></div>
-    <ol class="passos">
-      <li><strong>Preencha o formulário de aplicação.</strong> Você recebe a resposta em até 48 horas. Se participou do Café com Coragem, conte no formulário.</li>
-      <li><strong>Confirme a sua vaga.</strong> Valores e datas chegam pelo WhatsApp.</li>
-      <li><strong>Faça o Mapa da Coragem.</strong> Entre a confirmação e o primeiro encontro, ele mostra onde você está hoje e em qual camada precisa de mais apoio.</li>
-      <li><strong>Comece os encontros.</strong> Os 12 encontros ao vivo começam, com acompanhamento entre eles no grupo de WhatsApp.</li>
-    </ol>
-    <p class="nota">O grupo trabalha junto durante quatro meses, e por isso cada participante é escolhida com cuidado.</p>
-  </div>
-</section>
+  <div class="cols">
+  <section class="price" aria-label="Valores">
+    <div class="amount number">€10</div>
+    <p><strong>Inscrição</strong></p>
+    <p>Não inclui o consumo no local.</p>
+  </section>
 
-<!-- QUEM CONDUZ -->
-<section class="conduz">
-  <div class="wrap">
+  <section class="section">
     <h2>Quem conduz</h2>
-    <div class="filete"></div>
-    <div class="conduz-grid">
-      <img src="foto-andrea.jpg" alt="Andrea Salgueirinho sorrindo, com a mão apoiada no queixo" width="800" height="828" loading="lazy">
-      <div>
-    <p><span class="nome">Andrea Salgueirinho</span> é escritora e pesquisadora brasileira e vive na Espanha. Desde 2019 conduz a Escola da Coragem, onde acompanha mulheres em momentos de decisão com sessões, oficinas, newsletters e o Mapa da Coragem.</p>
-    <p>Tem pós-graduação em Neurociência, Psicologia Positiva e Mindfulness pela PUC-PR e certificação como instrutora de meditação na Índia. Já passou por 62 países, e da experiência de recomeçar em lugares tão diferentes vem o jeito de planejar do Ciclo.</p>
-      </div>
-    </div>
+    <p><strong>Andrea Salgueirinho</strong>, escritora e pesquisadora brasileira, pós-graduada em Neurociência, Psicologia Positiva e Mindfulness pela PUC-PR, à frente da Escola da Coragem desde 2019.</p>
+  </section>
   </div>
-</section>
 
-<!-- CONVITE FINAL -->
-<section class="final">
-  <div class="wrap">
-    <p class="frase">Se você já sabe para onde vai, o Ciclo é o lugar para transformar essa direção em plano.</p>
-    <a class="btn" href="https://forms.gle/cqqWPWhtyLNtoucu9">Quero aplicar</a>
-    <p class="micro">Você recebe a resposta em até 48 horas.</p>
-  </div>
-</section>
+  <section class="section cta-end">
+    <a class="btn" id="cta-bottom" href="https://wa.me/34687480445?text=Oi%2C%20Andrea!%20Quero%20reservar%20minha%20vaga%20no%20Caf%C3%A9%20com%20Coragem%20de%205%20de%20dezembro." rel="noopener">Reservar minha vaga pelo WhatsApp</a>
+  </section>
 
-<footer>Coragem Lab · Ciclo Estratégico</footer>
+  <footer>
+    <p class="muted">O encontro terá registro de fotos. Você decide se aparece.</p>
+    <p class="muted">Coragem Lab</p>
+  </footer>
 
+</main>
 </body>
 </html>
