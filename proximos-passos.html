@@ -37,6 +37,7 @@ h2{font-family:var(--display);font-weight:600;font-size:32px;line-height:1.15;ma
 .destaque .item{background:#4F1A2E;border-color:#6B2B42}
 .destaque .item span{color:#E3C99B}
 .selo{display:inline-block;font-family:var(--display);font-weight:600;font-size:16px;background:var(--dourado);color:var(--vinho);border-radius:999px;padding:4px 12px;margin:0 8px 8px 0}
+.selos{display:flex;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--vinho);color:var(--creme);text-decoration:none;font-weight:500;padding:14px 24px;border-radius:2px}
 .btn:hover{background:#6B1F2A}
 .destaque .btn{background:var(--dourado);color:var(--vinho)}
@@ -45,6 +46,17 @@ h2{font-family:var(--display);font-weight:600;font-size:32px;line-height:1.15;ma
 .sozinha h2{font-size:28px}
 .sozinha p{margin:0 0 12px}
 :focus-visible{outline:3px solid var(--dourado);outline-offset:2px}
+@media (min-width:900px){
+  body{font-size:20px}
+  .wrap{max-width:1040px;padding:0 40px}
+  header{padding:72px 0 60px}
+  h1{max-width:18ch}
+  header p{font-size:22px}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:48px 0 80px;align-items:stretch}
+  .card{padding:32px 30px;display:flex;flex-direction:column}
+  .card .btn{margin-top:auto;align-self:flex-start}
+  .sozinha{grid-column:1 / -1;margin-top:8px;padding-top:36px}
+}
 </style>
 </head>
 <body>
@@ -60,7 +72,7 @@ h2{font-family:var(--display);font-weight:600;font-size:32px;line-height:1.15;ma
   <section class="card destaque" aria-labelledby="c1">
     <p class="quando">Para quem quer companhia</p>
     <h2 id="c1">Sessões individuais</h2>
-    <span class="selo">Só 4 vagas</span><span class="selo">Preço do Café até 15/12</span>
+    <div class="selos"><span class="selo">Só 4 vagas</span><span class="selo">Preço do Café até 15/12</span></div>
     <p>4 sessões, semanais ou quinzenais, por videochamada, para transformar o primeiro passo do seu plano de voo em rotina. Quem atende começou do zero em quatro países diferentes.</p>
     <div class="preco">
       <div class="item"><b>€180</b><span>4 sessões, em até 2x</span></div>
